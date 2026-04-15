@@ -1,5 +1,5 @@
-# app.py
 from flask import Flask
+import os
 
 app = Flask(__name__)
 
@@ -8,4 +8,7 @@ def home():
     return "Hello, Render! This is my first app."
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    # Render provides a PORT environment variable automatically
+    port = int(os.environ.get("PORT", 5000))
+    # Bind to 0.0.0.0 so it's accessible externally
+    app.run(host="0.0.0.0", port=port)
